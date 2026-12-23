@@ -1,0 +1,9 @@
+# Originales de trabajo: el sitio usa las versiones WebP
+img/*.jpg
+!img/portada.jpg
+# Fotos de pasillos que el recorrido ya no usa
+img/pasillo-2.webp
+img/pasillo-3.webp
+img/pasillo-4.webp
+img/pasillo-5.webp
+img/pasillo-6.webp

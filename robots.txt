@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://marcelo-pino-valverde.pages.dev/sitemap.xml

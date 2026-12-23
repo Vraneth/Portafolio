@@ -1,0 +1,29 @@
+# Marcelo Pino Valverde
+
+> Ingeniero en Informática full stack, especializado en Ciencia de Datos. Titulado en Duoc UC, sede Valparaíso, en diciembre de 2026. Vive en Valparaíso, Chile, y busca un rol como desarrollador full stack, ingeniero de software o en ciencia de datos, en modalidad presencial, híbrida o remota.
+
+Este portafolio presenta cada proyecto como un pasillo de un recorrido con zoom infinito. La versión en inglés está en https://marcelo-pino-valverde.pages.dev/?lang=en.
+
+## Proyectos
+
+- GesTock: proyecto de título. Punto de venta e inventario para minimarkets que sigue vendiendo sin internet. Boletas, facturas, folios y cierre Z según las guías del SII; cobro con Transbank POS Integrado, Mercado Pago Point y SumUp; bloqueo de productos vencidos; pedidos sugeridos por proveedor; lectura de facturas con IA. 83 endpoints REST y 681 pruebas automáticas. Node.js, Express, React 19, TypeScript, PostgreSQL, SQLite, Electron y Google Gemini.
+- SAGRANK: práctica profesional en HubConsulting SpA como líder de célula. Auditoría web de SEO, AEO y GEO que mide cómo encuentran un sitio Google y los motores de IA. Cloudflare Pages, Workers, D1, React y Lighthouse. https://www.sagrank.com
+- Campus virtual sobre Moodle: para Virtualizar SpA. Portal académico construido sobre Moodle, con entregas, calificaciones, simulador de notas, certificados con QR y avisos en tiempo real. React, Vite, Tailwind CSS, Cloudflare Workers, Hono, D1, Moodle Web Services y un plugin propio en PHP.
+- CRM de la Cámara Chilena de Inteligencia Artificial: gestión de postulaciones, votación del Directorio, socios y certificados. Migrado desde Google Apps Script a Cloudflare Workers con D1, R2 y KV; ingreso en dos pasos y datos sensibles cifrados. TypeScript, Hono y Vitest.
+
+## Sobre él
+
+- Desde siempre le interesa entender cómo funcionan los computadores, configurarlos para su máximo rendimiento y crear sus propios proyectos.
+- Busca un equipo que avance a un ritmo parecido, donde se apoyen mutuamente para llegar juntos al objetivo.
+- Fuera del código le apasionan la música synthwave y electro house, y el cine y las series sobre el espacio, en especial el terror cósmico.
+
+## Cómo trabaja
+
+- Usa Claude Code para generar, revisar y depurar código; decide la arquitectura y revisa cada cambio.
+- Escribe pruebas unitarias y de integración para lo que construye.
+- Documenta cada proyecto en Obsidian con notas atómicas enlazadas, sincronizadas con Git, e informes automatizados.
+
+## Contacto
+
+- Correo: marcelopinov.23@gmail.com
+- LinkedIn: https://www.linkedin.com/in/marcelo-pino-valverde-670b08182/
