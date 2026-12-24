@@ -1,8 +1,8 @@
 # Marcelo Pino Valverde
 
-> Ingeniero en Informática full stack, especializado en Ciencia de Datos. Titulado en Duoc UC, sede Valparaíso, en diciembre de 2026. Vive en Valparaíso, Chile, y busca un rol como desarrollador full stack, ingeniero de software o en ciencia de datos, en modalidad presencial, híbrida o remota.
+> Ingeniero en Informática full stack, especializado en Ciencia de Datos. Titulado en Duoc UC, sede Valparaíso, en diciembre de 2026. Vive en Valparaíso, Chile, y busca un rol como desarrollador full stack, ingeniero de software o en ciencia de datos, en modalidad presencial, híbrida o remota, aunque está abierto a otros puestos.
 
-Este portafolio presenta cada proyecto como un pasillo de un recorrido con zoom infinito. La versión en inglés está en https://marcelo-pino-valverde.pages.dev/?lang=en.
+El portafolio principal es una página con cada proyecto y su galería: https://marcelo-pino-valverde.pages.dev/. Hay una segunda versión que presenta cada proyecto como un pasillo de un recorrido con zoom infinito, en español e inglés: https://marcelo-pino-valverde.pages.dev/recorrido/ (en inglés, https://marcelo-pino-valverde.pages.dev/recorrido/?lang=en).
 
 ## Proyectos
 
@@ -20,7 +20,7 @@ Este portafolio presenta cada proyecto como un pasillo de un recorrido con zoom 
 ## Cómo trabaja
 
 - Usa Claude Code para generar, revisar y depurar código; decide la arquitectura y revisa cada cambio.
-- Escribe pruebas unitarias y de integración para lo que construye.
+- Escribe pruebas unitarias, de integración y de extremo a extremo (e2e), y les aplica pruebas de mutación para encontrar fallos.
 - Documenta cada proyecto en Obsidian con notas atómicas enlazadas, sincronizadas con Git, e informes automatizados.
 
 ## Contacto
