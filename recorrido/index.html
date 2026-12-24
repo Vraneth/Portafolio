@@ -6,8 +6,8 @@
 <title>Marcelo Pino Valverde, Ingeniero en Informática full stack, especializado en Ciencia de Datos</title>
 <meta name="description" content="Portafolio de Marcelo Pino Valverde: un recorrido sin fin por pasillos donde cada uno presenta un proyecto, desde GesTock hasta SAGRANK.">
 <link rel="canonical" href="https://marcelo-pino-valverde.pages.dev/recorrido/">
-<link rel="alternate" hreflang="es" href="https://marcelo-pino-valverde.pages.dev/recorrido/">
-<link rel="alternate" hreflang="en" href="https://marcelo-pino-valverde.pages.dev/recorrido/?lang=en">
+<link rel="alternate" hreflang="en" href="https://marcelo-pino-valverde.pages.dev/recorrido/">
+<link rel="alternate" hreflang="es" href="https://marcelo-pino-valverde.pages.dev/recorrido/?lang=es">
 <link rel="alternate" hreflang="x-default" href="https://marcelo-pino-valverde.pages.dev/recorrido/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué tipo de puesto busca Marcelo?", "acceptedAnswer": {"@type": "Answer", "text": "Un rol como desarrollador full stack, ingeniero de software o en ciencia de datos, en modalidad presencial, híbrida o remota en Chile, aunque está abierto a otros puestos."}}, {"@type": "Question", "name": "¿Dónde estudió?", "acceptedAnswer": {"@type": "Answer", "text": "Ingeniería en Informática en Duoc UC, sede Valparaíso. Se tituló en diciembre de 2026 y cursó una especialización en Ciencia de Datos durante la carrera."}}, {"@type": "Question", "name": "¿Con qué tecnologías trabaja?", "acceptedAnswer": {"@type": "Answer", "text": "Node.js, Express, React, TypeScript, PostgreSQL, SQLite y Electron, además de Cloudflare Workers con D1, R2 y KV. Para datos usa Python."}}, {"@type": "Question", "name": "¿Cuál es su proyecto principal?", "acceptedAnswer": {"@type": "Answer", "text": "GesTock, su proyecto de título: un punto de venta e inventario para minimarkets que sigue vendiendo sin internet, emite boletas según las guías del SII y tiene 681 pruebas automáticas."}}, {"@type": "Question", "name": "¿Cómo usa la inteligencia artificial?", "acceptedAnswer": {"@type": "Answer", "text": "Usa Claude Code para generar, revisar y depurar código. Él decide la arquitectura y revisa cada cambio antes de integrarlo."}}, {"@type": "Question", "name": "¿Cómo se le contacta?", "acceptedAnswer": {"@type": "Answer", "text": "Por correo, en marcelopinov.23@gmail.com, o por LinkedIn. Responde rápido."}}]}</script>
 <meta property="og:type" content="website">
@@ -513,7 +513,7 @@
     <p class="tipo">Quién soy, qué busco y cómo trabajo</p>
     <h3>Quién soy</h3>
     <p>Siempre me gustó la informática y todo lo que tiene que ver con computadores: entender cómo funcionan, configurarlos para sacarles el máximo rendimiento y, con el tiempo, crear mis propios proyectos.</p>
-    <p>Esa curiosidad me llevó a estudiar Ingeniería en Informática en Duoc UC Valparaíso, donde me titulé en diciembre de 2026, en la primera generación de la sede, y donde cursé la especialización en Ciencia de Datos. En mi práctica profesional en HubConsulting lideré la célula que construyó SAGRANK, que hoy está en producción. Además desarrollé el campus virtual de Virtualizar y mantengo el CRM de la Cámara Chilena de Inteligencia Artificial, también en producción.</p>
+    <p>Esa curiosidad me llevó a estudiar Ingeniería en Informática en Duoc UC Valparaíso, donde me titulé en diciembre de 2026 y donde cursé la especialización en Ciencia de Datos. En mi práctica profesional en HubConsulting lideré la célula que construyó SAGRANK, que hoy está en producción. Además desarrollé el campus virtual de Virtualizar y mantengo el CRM de la Cámara Chilena de Inteligencia Artificial, también en producción.</p>
     <h3>Lo que busco en un equipo</h3>
     <p>Un equipo con el que avancemos a un ritmo parecido, donde yo pueda apoyarme en otros y otros puedan apoyarse en mí, para llegar juntos al objetivo y no cada uno por su cuenta.</p>
     <h3>Cómo trabajo</h3>
@@ -669,7 +669,7 @@
     <p class="tipo">Who I am, what I look for and how I work</p>
     <h3>Who I am</h3>
     <p>I have always loved computing and everything about computers: understanding how they work, tuning them to get the most out of them and, over time, building my own projects.</p>
-    <p>That curiosity led me to study Computer Engineering at Duoc UC Valparaíso, where I graduated in December 2026 as part of the campus's first graduating class, and where I completed a specialization in Data Science. During my professional internship at HubConsulting I led the team that built SAGRANK, which is now in production. I also built the Virtualizar virtual campus and maintain the CRM of the Chilean Chamber of Artificial Intelligence, also in production.</p>
+    <p>That curiosity led me to study Computer Engineering at Duoc UC Valparaíso, where I graduated in December 2026 and where I completed a specialization in Data Science. During my professional internship at HubConsulting I led the team that built SAGRANK, which is now in production. I also built the Virtualizar virtual campus and maintain the CRM of the Chilean Chamber of Artificial Intelligence, also in production.</p>
     <h3>What I look for in a team</h3>
     <p>A team where we move forward at a similar pace, where I can rely on others and others can rely on me, so we reach the goal together rather than each on our own.</p>
     <h3>How I work</h3>
@@ -1217,8 +1217,10 @@
   }
   selector.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { if (b.dataset.idioma !== idioma) ponerIdioma(b.dataset.idioma); }));
   const idiomaPedido = new URLSearchParams(location.search).get('lang');
-  if (idiomaPedido === 'en' || idiomaPedido === 'es') ponerIdioma(idiomaPedido);
-  else try { if (localStorage.getItem('portafolio-idioma') === 'en') ponerIdioma('en'); } catch {}
+  // Inglés por defecto; la elección se comparte con el portafolio principal
+  let idiomaGuardado = null;
+  try { idiomaGuardado = localStorage.getItem('portafolio-idioma'); } catch {}
+  ponerIdioma(idiomaPedido === 'es' || idiomaPedido === 'en' ? idiomaPedido : idiomaGuardado === 'es' ? 'es' : 'en');
   // Desde «Resumen del recorrido» la vista resumen se abre de inmediato, sin mostrar antes el recorrido
   if (new URLSearchParams(location.search).get('vista') === 'resumen') document.getElementById('ver-todo').click();
 
