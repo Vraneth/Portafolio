@@ -133,7 +133,8 @@
   .captura { margin: 30px 0 0; max-width: 620px; padding: 10px 10px 14px; }
   .captura img { border-radius: 14px; }
   .captura figcaption { margin: 12px 6px 0; font-size: 14px; color: var(--suave); }
-  .enlace { margin-top: 34px; }
+  /* Mismo parallax que la galería, para que la distancia entre ambos no cambie al hacer scroll */
+  .enlace { margin-top: 64px; }
 
   /* Sobre mí */
   .tarjetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 30px; }
@@ -183,7 +184,9 @@
   html.arrastrando, html.arrastrando * { -webkit-user-select: none; user-select: none; }
   .banda { cursor: grab; touch-action: pan-y; }
   .arrastrando .g-anillo, .arrastrando .v-anillo { transition: none; }
-  .g-carta, .v-carta { position: absolute; margin: 0; width: var(--w); left: calc(var(--w) / -2); transform: rotateY(var(--ang)) translateZ(var(--r)); backface-visibility: hidden; opacity: .32; transition: opacity .5s ease, border-color .25s ease; }
+  .g-carta, .v-carta { position: absolute; margin: 0; width: var(--w); left: calc(var(--w) / -2); transform: rotateY(var(--ang)) translateZ(var(--r)); backface-visibility: hidden; opacity: .32; transition: opacity .5s ease, visibility .5s, border-color .25s ease; }
+  /* Con más de nueve capturas el anillo da la vuelta: solo se ven la carta activa y sus vecinas */
+  .g-carta.lejos, .v-carta.lejos { opacity: 0; visibility: hidden; }
   .g-carta { top: 0; padding: 8px 8px 12px; border: 1px solid var(--linea); border-radius: 18px; background: rgba(22, 20, 17, .9); text-align: left; cursor: pointer; }
   .g-carta.activa, .v-carta.activa { opacity: 1; }
   .g-carta:hover, .g-carta:focus-visible { border-color: var(--amarillo); }
@@ -406,7 +409,7 @@
         <figure data-en-titulo="Comments" data-titulo="Comentarios"><img data-en-alt="Result with performance, accessibility, best practices and SEO scores, and below it the comments wall with Google sign-in." src="img/sag-comentarios.webp" width="1908" height="654" loading="lazy" decoding="async" alt="Resultado con puntajes de rendimiento, accesibilidad, buenas prácticas y SEO, y debajo el muro de comentarios con inicio de sesión de Google."><figcaption data-en="Comments wall between users with Google sign-in.">Muro de comentarios entre usuarios con inicio de sesión de Google.</figcaption></figure>
         <figure data-en-titulo="100 out of 100 report" data-titulo="Informe 100 de 100"><img data-en-alt="SAGRANK report on sagrank.com with an overall score of 100 out of 100 in performance, technical SEO, AEO semantics, GEO and AI citability, and security." src="img/sagrank-resultado.webp" width="980" height="1030" loading="lazy" decoding="async" alt="Informe de SAGRANK sobre sagrank.com con puntaje global de 100 sobre 100 en rendimiento, SEO técnico, semántica AEO, citabilidad GEO e IA y seguridad."><figcaption data-en="Audit of sagrank.com itself: 100 out of 100.">Auditoría del propio sagrank.com: 100 de 100.</figcaption></figure>
       </div>
-      <a class="btn enlace a-rise" style="--d:1.2s" href="https://www.sagrank.com" target="_blank" rel="noopener" data-en="Try SAGRANK at sagrank.com">Probar SAGRANK en sagrank.com</a>
+      <a class="btn enlace a-rise" style="--d:1.2s" data-paralaje="-.05" href="https://www.sagrank.com" target="_blank" rel="noopener" data-en="Try SAGRANK at sagrank.com">Probar SAGRANK en sagrank.com</a>
     </div>
   </section>
 
@@ -496,7 +499,6 @@
       <div class="acciones">
         <a class="btn copiar a-pop" style="--d:.75s" href="mailto:marcelopinov.23@gmail.com" data-correo="marcelopinov.23@gmail.com">marcelopinov.23@gmail.com<span class="aviso" role="status"></span></a>
         <a class="btn claro a-pop" style="--d:.82s" href="https://www.linkedin.com/in/marcelo-pino-valverde-670b08182/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn claro a-pop" style="--d:.89s" href="https://github.com/Vraneth" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </section>
@@ -840,7 +842,7 @@
     textos();
     let n = 0, x0 = null, movido = 0;
     const medidas = () => { const w = opciones.ancho(); ring.style.setProperty('--w', w + 'px'); ring.style.setProperty('--r', Math.round(w * opciones.radio) + 'px'); escena.style.setProperty('--w', w + 'px'); cartas.forEach((c, i) => c.style.setProperty('--ang', (i * opciones.paso) + 'deg')); };
-    function ir(k) { n = Math.max(0, Math.min(items.length - 1, k)); ring.style.setProperty('--giro', (n * opciones.paso) + 'deg'); cartas.forEach((c, i) => c.classList.toggle('activa', i === n)); opciones.alCambiar && opciones.alCambiar(n); }
+    function ir(k) { n = Math.max(0, Math.min(items.length - 1, k)); ring.style.setProperty('--giro', (n * opciones.paso) + 'deg'); cartas.forEach((c, i) => { c.classList.toggle('activa', i === n); c.classList.toggle('lejos', Math.abs(i - n) > 2); }); opciones.alCambiar && opciones.alCambiar(n); }
     escena.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; if (e.pointerType === 'mouse') e.preventDefault(); x0 = e.clientX; movido = 0; escena.classList.add('arrastrando'); document.documentElement.classList.add('arrastrando'); });
     escena.addEventListener('pointermove', (e) => { if (x0 === null) return; const dx = e.clientX - x0; movido = Math.max(movido, Math.abs(dx)); ring.style.setProperty('--giro', (n * opciones.paso - dx * .14) + 'deg'); });
     const soltar = (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; escena.classList.remove('arrastrando'); document.documentElement.classList.remove('arrastrando'); if (movido > 6) ir(n + Math.round(-dx * .14 / opciones.paso)); else ir(n); };
