@@ -291,6 +291,35 @@
     .vcarta b { font-size: 21px; }
     .panel { top: auto; height: 86vh; width: 100%; border-radius: 18px 18px 0 0; transform: translateY(104%); }
   }
+  /* Teléfono en horizontal: todo se compacta para dejar libre el centro, donde se desliza el dedo */
+  @media (orientation: landscape) and (max-height: 520px) {
+    header { flex-direction: row; align-items: center; gap: 8px; padding: 10px 16px 0; }
+    .marca { flex: none; align-self: center; max-width: none; padding: 6px 12px 7px; border-radius: 10px; text-align: left; }
+    .marca strong { font-size: 16px; }
+    .marca span { font-size: 12px; margin-top: 3px; }
+    .barra { flex: 1; min-width: 0; gap: 6px; }
+    .barra .menu { flex: 1; min-width: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; padding: 3px; }
+    .menu a, .menu button { padding: 6px 10px; font-size: 12px; }
+    .menu .pildora { top: 3px; bottom: 3px; }
+    .resumen-boton { padding: 0 12px 0 10px; font-size: 12px; }
+    .volver-principal { position: static; flex: none; height: auto; padding: 0 11px; }
+    .volver-principal span { display: none; }
+    .idioma { position: static; order: 3; flex: none; padding: 3px; }
+    .idioma button, .idioma-marca { width: 34px; height: 26px; }
+    .idioma-marca { top: 3px; bottom: 3px; left: 3px; height: auto; }
+    .idioma[data-activo="en"] .idioma-marca { transform: translateX(36px); }
+    .regla { display: none; }
+    .titular { left: 16px; bottom: 14px; max-width: 46vw; }
+    .titular h1 { font-size: clamp(28px, 7.5vh, 40px); margin-top: 8px; }
+    .tarjetas { left: auto; right: 16px; bottom: 14px; gap: 8px; }
+    .tarjeta { padding: 8px; border-radius: 14px; }
+    .siguiente { min-width: 0; gap: 10px; padding-right: 10px; }
+    .siguiente img { width: 56px; height: 42px; border-radius: 9px; }
+    .siguiente .flecha, .siguiente span.linea { display: none; }
+    .avance { display: none; }
+    .pausa { left: 50%; right: auto; width: 42px; height: 42px; margin-left: -21px; bottom: 14px; }
+    .ver-proyecto { margin-top: 10px; padding: 8px 16px; font-size: 13px; }
+  }
   @media (prefers-reduced-motion: reduce) {
     #zoom, .panel, .renglon span, .ui, .panel .fila, .carta, .anillo, .odo .odo-col, .menu .pildora, .idioma-marca { transition: none !important; }
     .fleje .punto::after { animation: none; }

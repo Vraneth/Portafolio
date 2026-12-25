@@ -268,10 +268,38 @@
     .js .a-slideL, .js .a-slideR { animation-name: riseIn; }
   }
   @media (max-width: 420px) {
-    .barra nav a:not(.destacado) { display: none; }
     .metricas { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
     .metrica { padding: 12px 10px; }
     .metrica b { font-size: 30px; }
+  }
+  /* En teléfonos el menú es un botón flotante que abre las secciones en abanico */
+  .fan-boton, .velo, .barra nav .ic, .barra nav .corto { display: none; }
+  @media (max-width: 700px) {
+    .velo { display: block; position: fixed; inset: 0; z-index: 4; background: rgba(7, 8, 11, .62); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s; }
+    .menu-abierto .velo { opacity: 1; visibility: visible; }
+    .fan-boton { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 2; display: grid; place-items: center; width: 60px; height: 60px; margin-left: -30px; padding: 0; border: 0; border-radius: 50%; background: var(--amarillo); color: #141414; box-shadow: 0 14px 30px -10px rgba(0, 0, 0, .75), 0 0 0 6px rgba(255, 210, 0, .14); cursor: grab; touch-action: none; transition: scale .2s var(--e-out), box-shadow .2s ease; }
+    .fan-boton.moviendo { cursor: grabbing; scale: 1.08; box-shadow: 0 22px 40px -12px rgba(0, 0, 0, .85), 0 0 0 10px rgba(255, 210, 0, .18); }
+    .fan-boton svg { width: 24px; height: 24px; transition: transform .35s var(--e-out); }
+    .menu-abierto .fan-boton svg { transform: rotate(45deg); }
+    .barra nav { position: fixed; width: 0; height: 0; padding: 0; border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; overflow: visible; animation: none; visibility: hidden; transition: visibility .4s; }
+    .menu-abierto .barra nav { visibility: visible; transition: none; }
+    .barra nav a, .barra nav a[href*='resumen'] { position: absolute; left: -28px; top: -28px; display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border-radius: 50%; background: rgba(22, 23, 28, .96); border: 1px solid var(--linea); color: var(--tinta); opacity: 0; scale: .4; transition: translate .42s var(--e-out), scale .42s var(--e-out), opacity .25s ease, background-color .25s ease; transition-delay: calc(var(--i) * 35ms); }
+    .menu-abierto .barra nav a { opacity: 1; scale: 1; translate: var(--x) var(--y); }
+    .barra nav a:hover { transform: none; }
+    .barra nav a.destacado { background: var(--amarillo); color: #141414; }
+    .barra nav .ic { display: block; width: 22px; height: 22px; }
+    .barra nav a span { position: absolute; top: calc(100% + 6px); left: 50%; translate: -50% 0; white-space: nowrap; font-size: 12.5px; font-weight: 700; color: var(--tinta); text-shadow: 0 1px 8px rgba(0, 0, 0, .85); }
+    .barra nav .largo { display: none; }
+    .barra nav .corto { display: inline; }
+    .barra nav a:nth-child(1) { --i: 0; }
+    .barra nav a:nth-child(2) { --i: 1; }
+    .barra nav a:nth-child(3) { --i: 2; }
+    .barra nav a:nth-child(4) { --i: 3; }
+    .barra nav a:nth-child(5) { --i: 4; }
+    footer { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+    /* Galería: flechas y contador centrados bajo la captura, y «Ver en grande» en su propia fila */
+    .g-controles { display: grid; grid-template-columns: 42px 66px 42px; justify-content: center; gap: 16px 14px; margin-top: 30px; }
+    .g-expandir { grid-column: 1 / -1; justify-self: center; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -289,12 +317,13 @@
 <header class="barra" id="barra">
   <a class="marca a-slideL" style="--d:.05s" href="#inicio" aria-label="Marcelo Pino Valverde, inicio" data-en-aria="Marcelo Pino Valverde, home"><b>MP</b><span>Marcelo Pino Valverde</span></a>
   <div class="barra-der">
-    <nav class="vidrio a-pop" style="--d:.3s" aria-label="Secciones" data-en-aria="Sections">
-      <a href="#proyectos" data-en="Projects">Proyectos</a>
-      <a href="#sobre-mi" data-en="About me">Sobre mí</a>
-      <a href="recorrido/" data-en="The walk">Recorrido</a>
-      <a href="recorrido/?vista=resumen" data-en="Walk summary">Resumen del recorrido</a>
-      <a href="#contacto" class="destacado" data-en="Contact">Contacto</a>
+    <button type="button" class="fan-boton a-pop" style="--d:.3s" id="menu-boton" aria-expanded="false" aria-controls="secciones" aria-label="Abrir el menú" data-en-aria="Open the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    <nav class="vidrio a-pop" style="--d:.3s" id="secciones" aria-label="Secciones" data-en-aria="Sections">
+      <a href="#proyectos"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/></svg><span data-en="Projects">Proyectos</span></a>
+      <a href="#sobre-mi"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="7" r="3.2"/><path d="M4 17c.8-3.2 3.2-5 6-5s5.2 1.8 6 5"/></svg><span data-en="About me">Sobre mí</span></a>
+      <a href="recorrido/"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="15" r="2"/><circle cx="15" cy="5" r="2"/><path d="M7 15h5.5a2.75 2.75 0 0 0 0-5.5h-5a2.75 2.75 0 0 1 0-5.5H13"/></svg><span data-en="The walk">Recorrido</span></a>
+      <a href="recorrido/?vista=resumen"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h12M4 10h12M4 15h8"/></svg><span class="largo" data-en="Walk summary">Resumen del recorrido</span><span class="corto" data-en="Summary">Resumen</span></a>
+      <a href="#contacto" class="destacado"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="m3 6 7 5 7-5"/></svg><span data-en="Contact">Contacto</span></a>
     </nav>
     <div class="idioma vidrio a-pop" style="--d:.36s" id="idioma" role="group" aria-label="Idioma / Language" data-activo="es">
       <span class="idioma-marca" aria-hidden="true"></span>
@@ -303,6 +332,7 @@
     </div>
   </div>
 </header>
+<div class="velo" aria-hidden="true"></div>
 
 <main>
   <section class="hero revelar" id="inicio" data-forma="ciclo">
@@ -903,6 +933,62 @@
     g.querySelector('.g-expandir').addEventListener('click', () => abrirVisor(items, control.n));
     galerias.push(control);
   });
+
+  /* Menú en abanico en teléfonos */
+  const menuBoton = document.getElementById('menu-boton'), raiz = document.documentElement;
+  const abrirMenu = (abierto) => {
+    raiz.classList.toggle('menu-abierto', abierto);
+    menuBoton.setAttribute('aria-expanded', String(abierto));
+    menuBoton.dataset.esAria = abierto ? 'Cerrar el menú' : 'Abrir el menú';
+    menuBoton.dataset.enAria = abierto ? 'Close the menu' : 'Open the menu';
+    menuBoton.setAttribute('aria-label', tr(menuBoton.dataset.esAria, menuBoton.dataset.enAria));
+  };
+  // El abanico se abre hacia el centro de la pantalla, desde donde esté el botón
+  const abanico = document.getElementById('secciones');
+  function colocarAbanico() {
+    const b = menuBoton.getBoundingClientRect(), fx = b.left + b.width / 2, fy = b.top + b.height / 2;
+    const haciaCentro = Math.atan2(innerHeight * .45 - fy, innerWidth / 2 - fx), grado = Math.PI / 180;
+    const puntos = (r, paso, base) => [0, 1, 2, 3, 4].map((i) => [r * Math.cos(base + (i - 2) * paso * grado), r * Math.sin(base + (i - 2) * paso * grado)]);
+    const cabe = (p) => p.every(([x, y]) => fx + x >= 38 && fx + x <= innerWidth - 38 && fy + y >= 44 && fy + y <= innerHeight - 60);
+    // Se prueba primero hacia el centro; si no cabe (por ejemplo en una esquina), se gira, se cierra y se alarga sin encimar los círculos
+    let elegido = null;
+    for (const [r, paso] of [[140, 40], [160, 32], [185, 26], [210, 22], [235, 19]]) {
+      for (const giro of [0, 8, -8, 16, -16, 24, -24, 32, -32, 40, -40, 48, -48]) { const p = puntos(r, paso, haciaCentro + giro * grado); if (cabe(p)) { elegido = p; break; } }
+      if (elegido) break;
+    }
+    elegido = elegido || puntos(140, 40, haciaCentro);
+    abanico.style.left = fx + 'px'; abanico.style.top = fy + 'px';
+    abanico.querySelectorAll('a').forEach((a, i) => {
+      const x = Math.min(innerWidth - 38 - fx, Math.max(38 - fx, elegido[i][0])), y = Math.min(innerHeight - 60 - fy, Math.max(44 - fy, elegido[i][1]));
+      a.style.setProperty('--x', x + 'px'); a.style.setProperty('--y', y + 'px');
+    });
+  }
+  // Arrastrarlo más de 6 px lo cambia de lugar; un toque sin moverlo abre el menú
+  let arrastre = null, recienMovido = false;
+  const ubicar = (x, y) => {
+    menuBoton.style.left = Math.min(innerWidth - 34, Math.max(34, x)) - 30 + 'px';
+    menuBoton.style.top = Math.min(innerHeight - 34, Math.max(34, y)) - 30 + 'px';
+    menuBoton.style.bottom = 'auto'; menuBoton.style.marginLeft = '0';
+  };
+  menuBoton.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; arrastre = { x: e.clientX, y: e.clientY, movido: false }; menuBoton.setPointerCapture(e.pointerId); });
+  menuBoton.addEventListener('pointermove', (e) => {
+    if (!arrastre) return;
+    if (!arrastre.movido && Math.hypot(e.clientX - arrastre.x, e.clientY - arrastre.y) < 6) return;
+    if (!arrastre.movido) { arrastre.movido = true; menuBoton.classList.add('moviendo'); abrirMenu(false); }
+    ubicar(e.clientX, e.clientY);
+  });
+  const soltarBoton = () => { if (arrastre && arrastre.movido) { recienMovido = true; menuBoton.classList.remove('moviendo'); } arrastre = null; };
+  menuBoton.addEventListener('pointerup', soltarBoton); menuBoton.addEventListener('pointercancel', soltarBoton);
+  addEventListener('resize', () => { if (menuBoton.style.top) { const b = menuBoton.getBoundingClientRect(); ubicar(b.left + 30, b.top + 30); } });
+  menuBoton.addEventListener('click', () => {
+    if (recienMovido) { recienMovido = false; return; }
+    const abrir = !raiz.classList.contains('menu-abierto');
+    if (abrir) colocarAbanico();
+    abrirMenu(abrir);
+  });
+  document.querySelectorAll('.barra nav a').forEach((a) => a.addEventListener('click', () => abrirMenu(false)));
+  document.querySelector('.velo').addEventListener('click', () => abrirMenu(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && raiz.classList.contains('menu-abierto')) { abrirMenu(false); menuBoton.focus(); } });
 
   /* Volver al inicio */
   document.getElementById('arriba').addEventListener('click', () => {
