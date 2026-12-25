@@ -1053,6 +1053,18 @@
   document.querySelector('.velo').addEventListener('click', () => abrirMenu(false));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && raiz.classList.contains('menu-abierto')) { abrirMenu(false); menuBoton.focus(); } });
 
+  /* Al abrir una pregunta, la vista baja para que se vean también las que siguen, sin esconder la abierta bajo la barra ni bajo el botón flotante */
+  document.querySelectorAll('.pregunta').forEach((d) => d.addEventListener('toggle', () => {
+    if (!d.open) return;
+    requestAnimationFrame(() => {
+      const lista = d.parentElement.querySelectorAll('.pregunta'), fin = lista[lista.length - 1].getBoundingClientRect().bottom;
+      const abajo = innerHeight - (getComputedStyle(menuBoton).display === 'none' ? 24 : 100);
+      const falta = Math.min(fin - abajo, d.getBoundingClientRect().top - document.getElementById('barra').getBoundingClientRect().bottom - 12);
+      if (falta <= 0) return;
+      if (lenis) { lenis.resize(); lenis.scrollTo(lenis.scroll + falta); } else scrollBy({ top: falta, behavior: reducido ? 'auto' : 'smooth' });
+    });
+  }));
+
   /* Volver al inicio */
   document.getElementById('arriba').addEventListener('click', () => {
     if (lenis) lenis.scrollTo(0); else scrollTo({ top: 0, behavior: reducido ? 'auto' : 'smooth' });
