@@ -19,9 +19,8 @@ El portafolio principal es una página con cada proyecto y su galería: https://
 
 ## Cómo trabaja
 
-- Usa Claude Code para generar, revisar y depurar código; decide la arquitectura y revisa cada cambio.
+- Trabaja con Spec-Driven Development: antes de programar define los requisitos, las reglas del negocio y los criterios de aceptación, y después verifica que se cumplan.
 - Escribe pruebas unitarias, de integración y de extremo a extremo (e2e), y les aplica pruebas de mutación para encontrar fallos.
-- Usa agentes sin contexto para auditorías completas o parciales de sus proyectos, y trabaja sobre sus resultados.
 - Documenta cada proyecto en Obsidian con notas atómicas enlazadas, sincronizadas con Git, e informes automatizados.
 
 ## Contacto
