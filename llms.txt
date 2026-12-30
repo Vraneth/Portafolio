@@ -2,7 +2,7 @@
 
 > Ingeniero en Informática full stack, especializado en Ciencia de Datos. Titulado en Duoc UC, sede Valparaíso, en diciembre de 2026. Vive en Valparaíso, Chile, y busca un rol como desarrollador full stack, ingeniero de software o en ciencia de datos, en modalidad presencial, híbrida o remota, aunque está abierto a otros puestos.
 
-El portafolio principal es una página con cada proyecto y su galería: https://marcelo-pino-valverde.pages.dev/. Hay una segunda versión que presenta cada proyecto como un pasillo de un recorrido con zoom infinito: https://marcelo-pino-valverde.pages.dev/recorrido/. Ambas se muestran en inglés por defecto y en español al agregar ?lang=es.
+El portafolio principal es una página con cada proyecto y su galería: https://marcelo-pino-valverde.pages.dev/. Hay otra versión que presenta cada proyecto como un pasillo de un recorrido con zoom infinito: https://marcelo-pino-valverde.pages.dev/recorrido/. La portada anterior se conserva en https://marcelo-pino-valverde.pages.dev/anterior/. Todas se muestran en inglés por defecto y en español al agregar ?lang=es.
 
 ## Proyectos
 
